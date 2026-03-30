@@ -54,7 +54,7 @@ async def upload_document(file: UploadFile = File(...)):
 @app.post("/api/query")
 async def query_documents(req: QueryRequest):
     if not engine:
-        raise HTTPException(status_code=500, detail="RAG Engine not initialized")
+        raise HTTPException(status_code=500, detail="RAG Engine not initialized properly")
     try:
         result = engine.query(req.question, req.top_k)
         return result
